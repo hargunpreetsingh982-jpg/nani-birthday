@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Happy Birthday Nani ✨</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background: radial-gradient(circle,#0f2027,#203a43,#2c5364);
+color:#fff;
+overflow-x:hidden;
+}
+
+/* HERO */
+.hero{text-align:center;padding:40px;}
+.hero h1{
+font-size:3rem;
+color:#00f7ff;
+text-shadow:0 0 15px #00f7ff;
+animation: glow 2s infinite;
+}
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 15px #00f7ff; }
+  50% { text-shadow: 0 0 30px #00f7ff, 0 0 40px #ff00c8; }
+}
+
+/* CARD */
+.card-custom{
+background:rgba(0,0,0,0.6);
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,255,255,0.2);
+transition:.3s;
+border: 1px solid rgba(0,247,255,0.3);
+}
+.card-custom:hover{transform:translateY(-6px); box-shadow: 0 15px 40px rgba(255,0,200,0.3);}
+
+/* CAKE */
+.cake{
+font-size:4rem;
+animation:shake 1.5s infinite;
+}
+@keyframes shake{
+0%,100%{transform:rotate(0)}
+25%{transform:rotate(3deg)}
+75%{transform:rotate(-3deg)}
+}
+
+/* BUTTON */
+.btn-custom{
+border-radius:30px;
+background:linear-gradient(45deg,#00f7ff,#ff00c8);
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+margin:5px;
+font-weight:bold;
+transition:0.3s;
+}
+.btn-custom:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px rgba(0,247,255,0.5);
+}
+
+/* SLIDESHOW */
+.slideshow{
+position:relative;
+height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:15px;
+overflow:hidden;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+.slideshow::before{
+content:"";
+position:absolute;
+top:0;left:0;
+width:100%;height:100%;
+background-size:cover;
+background-position:center;
+filter:blur(18px);
+transform:scale(1.3);
+opacity:0.6;
+z-index:0;
+}
+
+.slideshow img{
+position:relative;
+z-index:1;
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+border-radius:15px;
+transition:0.6s ease;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* MUSIC PANEL - IMPROVED */
+.music-container{
+position:fixed;top:20px;right:0;display:flex;z-index:1000;
+}
+
+.music-panel{
+background:rgba(20,20,30,0.95);
+padding:20px;
+transform:translateX(100%);
+transition:.4s ease;
+border-left: 3px solid #00f7ff;
+border-radius: 15px 0 0 15px;
+backdrop-filter: blur(10px);
+min-width: 200px;
+box-shadow: -5px 5px 20px rgba(0,247,255,0.2);
+}
+
+.music-panel.active{
+transform:translateX(0);
+}
+
+.music-toggle{
+background:linear-gradient(45deg,#00f7ff,#ff00c8);
+color:#000;
+padding:15px 12px;
+cursor:pointer;
+font-weight:bold;
+border-radius: 15px 0 0 15px;
+transition: 0.3s;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:1.2rem;
+min-height:50px;
+box-shadow: 0 5px 15px rgba(0,247,255,0.3);
+}
+
+.music-toggle:hover{
+background:linear-gradient(45deg,#ff00c8,#00f7ff);
+box-shadow: 0 8px 20px rgba(255,0,200,0.5);
+}
+
+/* PLAY PAUSE BUTTON */
+.play-pause-btn {
+width: 70px;
+height: 70px;
+border-radius: 50%;
+background: linear-gradient(135deg, #00f7ff, #ff00c8);
+border: 3px solid rgba(0,247,255,0.5);
+color: white;
+font-size: 28px;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s ease;
+box-shadow: 0 0 20px rgba(0,247,255,0.4);
+margin-bottom: 15px;
+font-weight: bold;
+}
+
+.play-pause-btn:hover {
+transform: scale(1.1);
+box-shadow: 0 0 30px rgba(0,247,255,0.6), 0 0 40px rgba(255,0,200,0.4);
+}
+
+.play-pause-btn:active {
+transform: scale(0.95);
+}
+
+.music-info {
+font-size: 0.95rem;
+color: #00f7ff;
+margin-top: 10px;
+text-align: center;
+font-weight: bold;
+}
+
+.music-status {
+font-size: 0.9rem;
+color: #00ff00;
+margin-top: 8px;
+text-align: center;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.music-status.paused {
+  color: #ffff00;
+  animation: none;
+}
+
+/* FLOWERS */
+#flowers{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+pointer-events:none;
+z-index:0;
+}
+.flower{
+position:absolute;
+font-size:20px;
+animation:fall linear infinite;
+opacity:0.9;
+}
+@keyframes fall{
+0%{transform:translateY(-50px) rotate(0deg);}
+100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* SPARKLES */
+.sparkle{
+position:absolute;
+width:6px;height:6px;
+background:#00f7ff;
+border-radius:50%;
+box-shadow:0 0 10px #00f7ff;
+animation:spark 2s infinite;
+}
+@keyframes spark{
+0%{transform:scale(0);}
+50%{transform:scale(1);}
+100%{transform:scale(0);}
+}
+
+/* AI OUTPUT */
+#aiOutput {
+min-height: 50px;
+padding: 15px;
+background: rgba(0,247,255,0.1);
+border-radius: 10px;
+border-left: 3px solid #00f7ff;
+margin-top: 10px;
+animation: fadeIn 0.5s ease;
+word-wrap: break-word;
+white-space: normal;
+font-size: 1rem;
+line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.input-custom {
+background:rgba(255,255,255,0.1);
+border:1px solid #00f7ff;
+color:#fff;
+}
+
+.input-custom::placeholder {
+color: rgba(255,255,255,0.5);
+}
+
+.input-custom:focus {
+background:rgba(255,255,255,0.15);
+border-color: #ff00c8;
+box-shadow: 0 0 10px rgba(0,247,255,0.3);
+color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div id="flowers"></div>
+
+<!-- MUSIC PANEL - REAL WEBSITE STYLE -->
+<div class="music-container">
+<div class="music-panel" id="panel">
+<button class="play-pause-btn" id="playPauseBtn" onclick="togglePlayPause()">▶</button>
+<div class="music-info">🎵 Birthday Music</div>
+<div class="music-status" id="musicStatus">Ready</div>
+</div>
+<div class="music-toggle" onclick="togglePanel()" id="arrow">🎵</div>
+</div>
+
+<section class="hero">
+<h1>🎉 Happy Birthday Nani ✨</h1>
+<p>With love always ❤️</p>
+</section>
+
+<div class="container">
+
+<!-- SLIDESHOW -->
+<div class="card-custom mb-4">
+<h5>📸 Beautiful Memories with Nani</h5>
+<div class="slideshow">
+<img id="slide" src="" alt="Birthday Memory">
+</div>
+<p style="margin-top: 10px; font-size: 0.9rem; text-align: center;">Auto-rotating every 5 seconds</p>
+</div>
+
+<div class="row g-4">
+
+<!-- CAKE -->
+<div class="col-md-6">
+<div class="card-custom text-center">
+<h5>🎂 Cake</h5>
+<div class="cake">🎂</div>
+<h3 id="cakeName">For Nani ❤️</h3>
+<input id="name" class="form-control mb-2 input-custom" placeholder="Enter name">
+<button class="btn-custom" onclick="updateName()">✨ Update</button>
+</div>
+</div>
+
+<!-- MESSAGE -->
+<div class="col-md-6">
+<div class="card-custom">
+<h5>💌 Special Message</h5>
+<p>
+Nani, your love brings warmth and happiness into our lives every day. You are our strength, our comfort, and our biggest blessing. May your life always be filled with joy, health, and endless smiles. ❤️
+</p>
+<p style="font-size: 0.9rem; margin-top: 15px; color: #00f7ff;">
+🎁 Wishing you a year full of laughter, love, and unforgettable moments!
+</p>
+</div>
+</div>
+
+</div>
+
+<!-- AI ASSISTANT -->
+<div class="card-custom mt-4">
+<h5>🤖 AI Birthday Assistant</h5>
+<input id="aiInput" class="form-control mb-2 input-custom" placeholder="Ask me anything about Nani or celebrations...">
+<div>
+<button class="btn-custom" onclick="runAI()">💬 Ask</button>
+<button class="btn-custom" onclick="startListening()">�� Speak</button>
+<button class="btn-custom" onclick="clearAI()">🗑 Clear</button>
+</div>
+<div id="aiResponseContainer"></div>
+</div>
+
+<!-- VOICE MESSAGES -->
+<div class="card-custom mt-4">
+<h5>🔊 Voice Messages</h5>
+<p style="font-size: 0.9rem; margin-bottom: 10px;">Celebrate with voice wishes!</p>
+<button class="btn-custom" onclick="speakBirthday()">🎉 Birthday Greeting</button>
+<button class="btn-custom" onclick="speakSpecial()">💝 Special Message</button>
+<button class="btn-custom" onclick="speakJoke()">😂 Tell a Joke</button>
+<button class="btn-custom" onclick="speakAI()">🔊 Speak AI Response</button>
+</div>
+
+<!-- FOOTER -->
+<div class="card-custom mt-4 text-center" style="border-top: 2px solid #00f7ff;">
+<p style="margin: 0; font-size: 0.9rem;">Made with 💖 for Nani's Special Day</p>
+<p style="margin: 10px 0 0 0; font-size: 0.85rem; color: #00f7ff;">Birthday Web: 2026 🎂</p>
+</div>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="audio" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ===== MUSIC SETUP =====
+const audioPlayer = document.getElementById("audio");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const musicStatus = document.getElementById("musicStatus");
+
+// Try to autoplay with fallback
+function tryAutoplay() {
+  audioPlayer.play().then(() => {
+    updateMusicUI();
+  }).catch(err => {
+    console.log("Autoplay not allowed by browser");
+    musicStatus.textContent = "Click to Start Music";
+    musicStatus.style.color = "#ffff00";
+  });
+}
+
+window.addEventListener('load', () => {
+  setTimeout(tryAutoplay, 500);
+});
+
+// Update music UI
+audioPlayer.addEventListener('play', updateMusicUI);
+audioPlayer.addEventListener('pause', updateMusicUI);
+
+function updateMusicUI() {
+  if(audioPlayer.paused) {
+    playPauseBtn.textContent = "▶";
+    musicStatus.textContent = "⏸ Paused";
+    musicStatus.style.color = "#ffff00";
+    musicStatus.classList.add("paused");
+  } else {
+    playPauseBtn.textContent = "⏸";
+    musicStatus.textContent = "▶ Playing";
+    musicStatus.style.color = "#00ff00";
+    musicStatus.classList.remove("paused");
+  }
+}
+
+// Toggle Play/Pause
+function togglePlayPause() {
+  if(audioPlayer.paused) {
+    audioPlayer.play().catch(err => {
+      console.log("Play error:", err);
+    });
+  } else {
+    audioPlayer.pause();
+  }
+}
+
+function togglePanel(){
+  let p = document.getElementById("panel");
+  let a = document.getElementById("arrow");
+  p.classList.toggle("active");
+  a.style.transform = p.classList.contains("active") ? "rotateY(180deg)" : "rotateY(0)";
+}
+
+// ===== IMAGE GALLERY =====
+let images = ["photo1.jpeg", "photo2.jpeg"];
+let imageIndex = 0;
+
+function updateSlide(){
+  let img = document.getElementById("slide");
+  let box = document.querySelector(".slideshow");
+
+  img.style.opacity = 0;
+
+  setTimeout(() => {
+    imageIndex = (imageIndex + 1) % images.length;
+    img.src = images[imageIndex];
+    box.style.backgroundImage = `url(${images[imageIndex]})`;
+
+    img.onload = () => {
+      box.style.backgroundImage = `url(${images[imageIndex]})`;
+    };
+
+    img.style.opacity = 1;
+  }, 400);
+}
+
+// Set initial image
+document.getElementById("slide").src = images[0];
+document.querySelector(".slideshow").style.backgroundImage = `url(${images[0]})`;
+
+// Auto-rotate every 5 seconds
+setInterval(updateSlide, 5000);
+
+/* ===== NAME UPDATE ===== */
+function updateName(){
+  let nameInput = document.getElementById("name").value.trim();
+  if(nameInput){
+    document.getElementById("cakeName").innerText = "For " + nameInput + " ❤️";
+    document.getElementById("name").value = "";
+  } else {
+    alert("Please enter a name!");
+  }
+}
+
+/* ===== AI RESPONSES ===== */
+function runAI(){
+  let input = document.getElementById("aiInput").value.trim();
+  let container = document.getElementById("aiResponseContainer");
+
+  if(!input){
+    container.innerHTML = '<p id="aiOutput" style="color:#ffff00;">❓ Please ask me something...</p>';
+    return;
+  }
+
+  let reply = getAIResponse(input);
+  container.innerHTML = '<p id="aiOutput">' + reply + '</p>';
+  
+  setTimeout(() => {
+    speakText(reply);
+  }, 300);
+}
+
+function getAIResponse(input) {
+  input = input.toLowerCase();
+  
+  // BIRTHDAY RELATED
+  if(input.includes("happy birthday")) return "🎉 Happy Birthday Nani! Wishing you the best year ahead!";
+  if(input.includes("birthday")) return "🎂 Every birthday is a chance to celebrate the wonderful person you are, Nani!";
+  if(input.includes("nani")) return "💖 Nani is amazing, kind-hearted, and brings joy to everyone around her!";
+  if(input.includes("age")) return "🎈 Age is just a number! What matters is the love and happiness in your heart!";
+  
+  // GREETINGS
+  if(input.includes("hello") || input.includes("hi") || input.includes("hey")) return "👋 Hello! So happy to celebrate Nani's special day with you!";
+  if(input.includes("how are you") || input.includes("how u")) return "😊 I'm fantastic! Thanks for celebrating with us!";
+  
+  // LOVE & EMOTIONS
+  if(input.includes("love") || input.includes("heart")) return "❤️ Love is what makes celebrations beautiful, just like Nani's presence in our lives!";
+  if(input.includes("miss")) return "💔 Missing someone special? Send them a birthday wish!";
+  if(input.includes("happy") || input.includes("awesome")) return "😄 Happiness looks good on you! Keep smiling!";
+  if(input.includes("celebrate") || input.includes("celebration")) return "🎉 Let's celebrate every moment, every memory, and every laugh with Nani!";
+  
+  // PARTY & CELEBRATION
+  if(input.includes("party")) return "🎊 Let's throw the best birthday party ever!";
+  if(input.includes("cake")) return "🍰 Cake is always a good idea! What's your favorite flavor?";
+  if(input.includes("gift") || input.includes("present")) return "🎁 The greatest gift is having someone like Nani in our lives!";
+  if(input.includes("wish")) return "✨ May all your wishes come true, Nani!";
+  
+  // INSPIRATIONAL
+  if(input.includes("dream")) return "🌟 Dream big! You have the strength to achieve anything, Nani!";
+  if(input.includes("strong")) return "💪 You are stronger than you think! Believe in yourself!";
+  if(input.includes("beautiful")) return "🌹 Your beauty shines from within, Nani!";
+  if(input.includes("special")) return "✨ You are incredibly special in every way!";
+  
+  // FUN QUESTIONS
+  if(input.includes("joke")) return "😂 Why did the birthday cake go to the doctor? Because it was feeling crumbly!";
+  if(input.includes("funny")) return "🤣 Life is too short not to laugh! Enjoy every funny moment!";
+  if(input.includes("dance")) return "💃 Let's dance the night away in celebration!";
+  if(input.includes("sing")) return "🎵 Happy Birthday to you, Happy Birthday to Nani! 🎶";
+  
+  // TIME & GRATITUDE
+  if(input.includes("grateful") || input.includes("thank")) return "🙏 We're grateful for every moment with you, Nani!";
+  if(input.includes("forever")) return "💕 Forever young at heart! Enjoy your day!";
+  if(input.includes("remember") || input.includes("memory")) return "📸 These memories with you are priceless!";
+  
+  // FUN FACTS
+  if(input.includes("smile")) return "😊 Your smile is contagious! Keep spreading joy!";
+  if(input.includes("laugh")) return "😂 Laughter is the best medicine! Let's laugh together!";
+  if(input.includes("friend")) return "👯 You are an amazing friend! Thanks for being part of our lives!";
+  
+  // DEFAULT
+  return "✨ That's wonderful! Nani's birthday is the perfect time to celebrate life and love! 🎉";
+}
+
+function clearAI(){
+  document.getElementById("aiInput").value = "";
+  document.getElementById("aiResponseContainer").innerHTML = "";
+}
+
+/* ===== VOICE INPUT ===== */
+function startListening(){
+  if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){
+    alert("🎙️ Voice recognition works best in Chrome, Edge, or Safari browsers!");
+    return;
+  }
+  
+  let SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  
+  recognition.onstart = () => {
+    document.getElementById("aiResponseContainer").innerHTML = '<p id="aiOutput" style="color:#ffff00;">🎙️ Listening...</p>';
+  };
+  
+  recognition.onresult = (event) => {
+    let transcript = event.results[0][0].transcript;
+    document.getElementById("aiInput").value = transcript;
+    runAI();
+  };
+  
+  recognition.onerror = (event) => {
+    document.getElementById("aiResponseContainer").innerHTML = '<p id="aiOutput" style="color:#ff6666;">❌ Couldn\'t understand. Try again!</p>';
+  };
+  
+  recognition.start();
+}
+
+/* ===== TEXT TO SPEECH ===== */
+function speakText(text){
+  let cleanText = text.replace(/<[^>]*>/g, '').replace(/[🎉💖🎂🎈👋😊❤️💔😄🎉🎊🍰🎁✨🌟💪🌹😂🤣💃🎵🙏💕📸😊😂👯]/g, '');
+  
+  let msg = new SpeechSynthesisUtterance(cleanText);
+  msg.rate = 0.9;
+  msg.pitch = 1;
+  msg.volume = 1;
+  
+  speechSynthesis.cancel();
+  speechSynthesis.speak(msg);
+}
+
+function speakBirthday(){
+  speakText("Happy Birthday Nani! We love you so much! May your day be filled with joy, laughter, and wonderful memories!");
+}
+
+function speakSpecial(){
+  speakText("Nani, you are the heart of our celebrations. Your kindness, warmth, and love make every day special. Wishing you a year of endless happiness!");
+}
+
+function speakJoke(){
+  speakText("Why do candles always go on top of cakes? Because it's hard to light them from the bottom! Happy Birthday Nani!");
+}
+
+function speakAI(){
+  let text = document.getElementById("aiResponseContainer").innerText;
+  if(text){
+    speakText(text);
+  } else {
+    speakText("Ask me something first!");
+  }
+}
+
+/* ===== FALLING FLOWERS ===== */
+function createFlowers(){
+  let container = document.getElementById("flowers");
+  let flowers = ["🌸", "🌺", "🌼", "🌷", "🌹", "🏵️"];
+  
+  setInterval(() => {
+    let f = document.createElement("div");
+    f.className = "flower";
+    f.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+    f.style.left = Math.random() * 100 + "%";
+    f.style.animationDuration = (Math.random() * 3 + 5) + "s";
+    container.appendChild(f);
+    setTimeout(() => f.remove(), 8000);
+  }, 400);
+}
+
+/* ===== SPARKLES ===== */
+function createSparkles(){
+  let container = document.getElementById("flowers");
+  
+  setInterval(() => {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    container.appendChild(s);
+    setTimeout(() => s.remove(), 2000);
+  }, 200);
+}
+
+/* ===== PAGE LOAD ===== */
+window.onload = () => {
+  setTimeout(() => speakBirthday(), 2000);
+  createFlowers();
+  createSparkles();
+  console.log("🎉 Birthday page loaded! Let's celebrate Nani!");
+};
+
+</script>
+
+</body>
+</html>
